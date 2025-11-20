@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_TASKS 100   // Maximum number of tasks
+#define MAX_LEN 100     // Maximum length of each task
+
+int main() {
+    char tasks[MAX_TASKS][MAX_LEN]; // Array to store tasks
+    int taskCount = 0;              // Number of tasks added
+    int choice;                     // Menu choice
+
+    do {
+        // Display menu
+        printf("\n--- TO-DO LIST MENU ---\n");
+        printf("1. Add Task\n");
+        printf("2. View Tasks\n");
+        printf("3. Delete Task\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        getchar(); // consume newline after scanf
+
+        if (choice == 1) {
+            // Add a new task
+            if (taskCount < MAX_TASKS) {
+                printf("Enter task description: ");
+                fgets(tasks[taskCount], MAX_LEN, stdin);
+                tasks[taskCount][strcspn(tasks[taskCount], "\n")] = '\0'; // remove newline
+                taskCount++;
+                printf("Task added successfully!\n");
+            } else {
+                printf("Task list is full!\n");
+            }
+        } else if (choice == 2) {
+            // View all tasks
+            if (taskCount == 0) {
+                printf("No tasks available.\n");
+            } else {
+                printf("\n--- Your Tasks ---\n");
+                for (int i = 0; i < taskCount; i++) {
+                    printf("%d. %s\n", i + 1, tasks[i]);
+                }
+            }
+        } else if (choice == 3) {
+            // Delete a task
+            if (taskCount == 0) {
+                printf("No tasks to delete.\n");
+            } else {
+                int delIndex;
+                printf("Enter task number to delete: ");
+                scanf("%d", &delIndex);
+
+                if (delIndex < 1 || delIndex > taskCount) {
+                    printf("Invalid task number!\n");
+                } else {
+                    // Shift tasks up to fill the gap
+                    for (int i = delIndex - 1; i < taskCount - 1; i++) {
+                        strcpy(tasks[i], tasks[i + 1]);
+                    }
+                    taskCount--;
+                    printf("Task deleted successfully!\n");
+                }
+            }
+        } else if (choice == 4) {
+            printf("Exiting program. Goodbye!\n");
+        } else {
+            printf("Invalid choice. Try again.\n");
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
